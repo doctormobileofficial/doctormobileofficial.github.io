@@ -36,7 +36,8 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .header{background:var(--gradient);border-radius:20px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 .header::before{content:'';position:absolute;width:250px;height:250px;background:radial-gradient(circle,rgba(245,158,11,.3),transparent 70%);top:-120px;right:-80px;border-radius:50%}
 .header-content{display:flex;align-items:center;gap:12px;position:relative;z-index:2}
-.logo{width:48px;height:48px;border-radius:14px;background:var(--gradient-gold);display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--navy);box-shadow:0 8px 24px rgba(245,158,11,.4);flex-shrink:0}
+.logo{width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(245,158,11,.4);flex-shrink:0;overflow:hidden;padding:4px;}
+.logo img{width:100%;height:100%;object-fit:contain;}
 .brand-text h1{font-size:17px;font-weight:800;color:#fff;letter-spacing:.3px;margin-bottom:2px}
 .brand-text p{font-size:11px;color:rgba(255,255,255,.7);font-weight:500}
 .header-right{position:relative;z-index:2;display:flex;align-items:center;gap:8px}
@@ -101,6 +102,7 @@ input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-in
 .field label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
 .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#f8fafc;font-size:14px;font-weight:500;outline:none;transition:.2s}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,64,175,.1)}
+.field input[readonly]{background:#e2e8f0;color:var(--muted);cursor:not-allowed;font-weight:700}
 .row{display:flex;gap:8px}
 
 /* CART */
@@ -153,6 +155,16 @@ tr:last-child td{border-bottom:0}
 .item-thumb .icon{width:14px;height:14px}
 .item-cell-name{font-weight:700;color:var(--navy);font-size:11px}
 
+/* SUMMARY BOXES (SALE DETAILS) */
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.summary-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow-sm)}
+.summary-box small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.5px;margin-bottom:4px}
+.summary-box strong{font-size:18px;font-weight:800}
+.summary-box.profit{border-left:4px solid var(--green)}
+.summary-box.profit strong{color:var(--green)}
+.summary-box.cost{border-left:4px solid var(--accent)}
+.summary-box.cost strong{color:var(--accent)}
+
 /* MODAL */
 .modal-back{position:fixed;inset:0;background:rgba(10,22,40,.7);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px;z-index:100;opacity:0;visibility:hidden;transition:.2s}
 .modal-back.active{opacity:1;visibility:visible}
@@ -175,7 +187,8 @@ tr:last-child td{border-bottom:0}
 /* AUTH */
 .auth-wrap{min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--gradient)}
 .auth-card{background:#fff;border-radius:20px;padding:32px 24px;width:min(420px,100%);box-shadow:var(--shadow-lg)}
-.auth-logo{width:64px;height:64px;border-radius:18px;background:var(--gradient-gold);display:grid;place-items:center;font-size:26px;font-weight:800;color:var(--navy);margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.4)}
+.auth-logo{width:120px;height:120px;border-radius:24px;background:#fff;display:grid;place-items:center;margin:0 auto 16px;box-shadow:0 8px 24px rgba(245,158,11,.4);overflow:hidden;border:1px solid #f8fafc;padding:10px;}
+.auth-logo img{width:100%;height:100%;object-fit:contain;}
 .auth-card h2{text-align:center;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:4px}
 .auth-card p{text-align:center;font-size:12px;color:var(--muted);margin-bottom:20px}
 .auth-error{background:#fef2f2;color:var(--red);padding:10px;border-radius:8px;font-size:12px;font-weight:600;margin-bottom:12px;display:none;text-align:center}
@@ -198,12 +211,6 @@ tr:last-child td{border-bottom:0}
 .empty-icon .icon{width:26px;height:26px}
 .empty h3{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
 .empty p{font-size:12px}
-
-/* NOTICE */
-.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;color:#92400e;font-size:12px;font-weight:500;margin-bottom:12px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
-.notice.info{background:#eff6ff;border-color:#bfdbfe;color:#1e40af}
-.notice.green{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
-.notice .icon{width:16px;height:16px;flex-shrink:0;margin-top:2px}
 
 /* SYNC STATUS */
 .sync-bar{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-size:12px;color:#065f46;font-weight:600}
@@ -307,6 +314,7 @@ tr:last-child td{border-bottom:0}
   th{font-size:9px;padding:9px 6px}
   td{padding:9px 6px;font-size:11px}
   .user-chip span#userName{display:none}
+  .summary-grid{grid-template-columns:1fr}
 }
 @media(max-width:340px){
   .products-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:6px}
@@ -343,7 +351,6 @@ tr:last-child td{border-bottom:0}
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
   <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
@@ -352,9 +359,9 @@ tr:last-child td{border-bottom:0}
 <!-- LOGIN -->
 <div class="auth-wrap" id="authScreen">
   <div class="auth-card">
-    <div class="auth-logo">DM</div>
-    <h2>Doctor Mobile</h2>
-    <p>Google account se sign in karein — data cloud pe safe rahega</p>
+    <div class="auth-logo"><img src="https://i.postimg.cc/wvrrdDFz/1796745172730.png" alt="Doctor Mobile Logo"></div>
+    <h2>DOCTOR MOBILE</h2>
+    <p>Sign in with Google to securely sync your data to the cloud.</p>
     <div class="auth-error" id="authError"></div>
     <button class="google-btn" onclick="signInWithGoogle()">
       <svg><use href="#i-google"/></svg>
@@ -362,8 +369,8 @@ tr:last-child td{border-bottom:0}
     </button>
     <div style="text-align:center;font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
       <svg class="icon icon-sm" style="vertical-align:middle;color:var(--green)"><use href="#i-check"/></svg>
-      Data + Pictures automatically cloud pe save hongi<br>
-      Kabhi lost nahi hongi (jab tak aap delete na karein)
+      Data and Images are automatically saved to the cloud.<br>
+      They will never be lost (unless you delete them).
     </div>
   </div>
 </div>
@@ -372,8 +379,8 @@ tr:last-child td{border-bottom:0}
 <div class="cloud-loading" id="cloudLoading">
   <div>
     <div class="spinner"></div>
-    <p id="cloudLoadingText">Cloud se data load ho raha hai...</p>
-    <small>Thoda intezaar karein</small>
+    <p id="cloudLoadingText">Syncing Data...</p>
+    <small>Please wait a moment</small>
   </div>
 </div>
 
@@ -381,7 +388,7 @@ tr:last-child td{border-bottom:0}
 <div class="app" id="mainApp" style="display:none">
   <header class="header">
     <div class="header-content">
-      <div class="logo">DM</div>
+      <div class="logo"><img src="https://i.postimg.cc/wvrrdDFz/1796745172730.png" alt="Doctor Mobile"></div>
       <div class="brand-text">
         <h1>DOCTOR MOBILE</h1>
         <p id="userEmail">Smart POS · Sales & Billing</p>
@@ -405,6 +412,7 @@ tr:last-child td{border-bottom:0}
     <button class="tab active" data-tab="sale"><svg class="icon icon-sm"><use href="#i-shopping-cart"/></svg>Sale</button>
     <button class="tab" data-tab="items"><svg class="icon icon-sm"><use href="#i-box"/></svg>Products</button>
     <button class="tab" data-tab="history"><svg class="icon icon-sm"><use href="#i-file-text"/></svg>Bills</button>
+    <button class="tab" data-tab="sales-details"><svg class="icon icon-sm"><use href="#i-chart"/></svg>Sale Details</button>
     <button class="tab" data-tab="settings"><svg class="icon icon-sm"><use href="#i-settings"/></svg>Settings</button>
   </nav>
 
@@ -419,7 +427,7 @@ tr:last-child td{border-bottom:0}
     <div class="layout">
       <div class="panel">
         <div class="panel-header">
-          <div><h2>Choose Products</h2><p class="panel-subtitle">Discount Rs mein set karein</p></div>
+          <div><h2>Choose Products</h2><p class="panel-subtitle">Set discount in Rs</p></div>
         </div>
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" class="icon"><use href="#i-search"/></svg>
@@ -464,7 +472,7 @@ tr:last-child td{border-bottom:0}
   <section id="items" style="display:none">
     <div class="panel">
       <div class="panel-header">
-        <div><h2>Products & Inventory</h2><p class="panel-subtitle">Cloud pe auto-save</p></div>
+        <div><h2>Products & Inventory</h2><p class="panel-subtitle">Auto-saved to cloud</p></div>
         <button class="btn btn-gold btn-sm" onclick="openItemModal()"><svg class="icon icon-sm"><use href="#i-plus"/></svg>Add Product</button>
       </div>
       <div class="search-wrap">
@@ -485,9 +493,46 @@ tr:last-child td{border-bottom:0}
     <div class="panel">
       <div class="panel-header">
         <div><h2>Bill History</h2><p class="panel-subtitle">Print, WhatsApp, delete</p></div>
-        <button class="btn btn-outline btn-sm" onclick="exportBillsCSV()"><svg class="icon icon-sm"><use href="#i-chart"/></svg>CSV</button>
+        <button class="btn btn-outline btn-sm" onclick="exportBillsCSV()"><svg class="icon icon-sm"><use href="#i-chart"/></svg>Export CSV</button>
       </div>
       <div id="historyContent"></div>
+    </div>
+  </section>
+
+  <!-- SALE DETAILS -->
+  <section id="sales-details" style="display:none">
+    <div class="panel" style="margin-bottom:14px">
+      <div class="panel-header">
+        <div><h2>Sale Details Tracker</h2><p class="panel-subtitle">Track every sold item & profit</p></div>
+      </div>
+      
+      <div class="summary-grid">
+        <div class="summary-box profit">
+          <small>Total Profit</small>
+          <strong id="totalProfitDisplay">Rs 0</strong>
+        </div>
+        <div class="summary-box cost">
+          <small>Total Purchase Cost</small>
+          <strong id="totalPurchaseDisplay">Rs 0</strong>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bill / Date</th>
+              <th>Product</th>
+              <th>Qty</th>
+              <th>Cost Price</th>
+              <th>Sale Price</th>
+              <th>Profit</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="salesDetailsBody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -507,15 +552,11 @@ tr:last-child td{border-bottom:0}
 
     <div class="panel">
       <div class="panel-header"><div><h2>Cloud Status</h2><p class="panel-subtitle">Auto-save information</p></div></div>
-      <div class="notice green">
-        <svg class="icon"><use href="#i-check"/></svg>
-        <div><b>Cloud Connected</b><br>Aapka saara data — products, bills, images, settings — automatically Google Firebase pe save ho raha hai.</div>
+      <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:10px 14px;color:#065f46;font-size:12px;font-weight:500;margin-bottom:12px;line-height:1.5;display:flex;gap:8px;align-items:center">
+        <svg class="icon" style="color:var(--green);width:16px;height:16px;flex-shrink:0"><use href="#i-check"/></svg>
+        <div><b>Cloud Connected</b><br>Your data is automatically saved to Google Firebase.</div>
       </div>
       <div style="padding:14px;background:#f8fafc;border-radius:10px;font-size:12px;color:var(--text);line-height:1.8">
-        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);margin-bottom:6px">
-          <span style="color:var(--muted);font-weight:600">Account</span>
-          <strong id="settingsEmail">-</strong>
-        </div>
         <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line);margin-bottom:6px">
           <span style="color:var(--muted);font-weight:600">Products</span>
           <strong id="settingsProducts">0</strong>
@@ -539,7 +580,7 @@ tr:last-child td{border-bottom:0}
 <div class="modal-back" id="itemModal">
   <div class="modal">
     <h2 id="itemModalTitle"><svg class="icon"><use href="#i-box"/></svg>Add Product</h2>
-    <p class="modal-subtitle">Product details — image cloud pe save hogi</p>
+    <p class="modal-subtitle">Product details — image will be saved to cloud</p>
     <input type="hidden" id="editItemId">
     <div class="image-uploader" onclick="document.getElementById('imgFile').click()">
       <input type="file" id="imgFile" accept="image/*" onchange="handleImageUpload(event)">
@@ -549,14 +590,28 @@ tr:last-child td{border-bottom:0}
     <img id="imgPreview" class="image-preview">
     <div class="field"><label>Product Name *</label><input id="itemName" placeholder="e.g. Type-C Cable"></div>
     <div class="field"><label>Category</label><input id="itemCategory" placeholder="Cables, Chargers..." list="categoryList"><datalist id="categoryList"></datalist></div>
+    
     <div class="row">
-      <div class="field"><label>Cost (Rs)</label><input id="itemCost" type="number" min="0" value="0"></div>
-      <div class="field"><label>Selling Rate *</label><input id="itemRate" type="number" min="0" value="0"></div>
+      <div class="field"><label>Cost (Rs)</label><input id="itemCost" type="number" min="0" value="0" oninput="calcModalFields()"></div>
+      <div class="field"><label>Selling Rate *</label><input id="itemRate" type="number" min="0" value="0" oninput="calcModalFields()"></div>
     </div>
+    
     <div class="row">
-      <div class="field"><label>Discount (Rs)</label><input id="itemDiscount" type="number" min="0" value="0"></div>
+      <div class="field"><label>Discount (Rs)</label><input id="itemDiscount" type="number" min="0" value="0" oninput="calcModalFields()"></div>
       <div class="field"><label>Stock</label><input id="itemStock" type="number" min="0" value="0"></div>
     </div>
+
+    <div class="row" style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:12px;border:1px solid var(--line)">
+      <div class="field" style="margin-bottom:0">
+        <label style="color:var(--green)">Final Sale Rate</label>
+        <input id="itemFinalRate" type="text" readonly value="Rs 0">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label style="color:var(--navy)">Profit</label>
+        <input id="itemProfit" type="text" readonly value="Rs 0">
+      </div>
+    </div>
+
     <div class="btn-row">
       <button class="btn btn-outline" style="flex:1" onclick="closeItemModal()">Cancel</button>
       <button class="btn btn-primary" style="flex:2" onclick="saveItem()"><svg class="icon"><use href="#i-save"/></svg>Save</button>
@@ -568,7 +623,7 @@ tr:last-child td{border-bottom:0}
 <div class="modal-back" id="waModal">
   <div class="modal" style="text-align:center">
     <h2 style="justify-content:center"><svg class="icon"><use href="#i-whatsapp"/></svg>Sending to WhatsApp</h2>
-    <p class="modal-subtitle" id="waStatus">Bill image generate ho rahi hai...</p>
+    <p class="modal-subtitle" id="waStatus">Generating bill image...</p>
     <div id="waPreview" style="margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f8fafc;padding:10px;min-height:100px;display:grid;place-items:center">
       <div style="padding:20px;color:var(--muted);font-size:12px">Generating...</div>
     </div>
@@ -620,7 +675,7 @@ function initFirebase(){
     return true;
   } catch(err){
     console.error('Firebase init error:', err);
-    toast('Firebase config galat hai','error');
+    toast('Firebase configuration error','error');
     return false;
   }
 }
@@ -639,13 +694,13 @@ window.signInWithGoogle = async function(){
     await onSignedIn();
   } catch(err){
     console.error('Sign in error:', err);
-    $('authError').textContent = 'Sign in failed: ' + (err.message || 'Try again');
+    $('authError').textContent = 'Sign in failed: ' + (err.message || 'Please try again.');
     $('authError').classList.add('show');
   }
 };
 
 window.signOut = async function(){
-  if(!confirm('Logout karein? Data cloud pe safe rahega.')) return;
+  if(!confirm('Logout now? Your data is safe in the cloud.')) return;
   try { await fbSignOut(auth); location.reload(); } catch(err){ console.error(err); }
 };
 
@@ -653,13 +708,11 @@ async function onSignedIn(){
   $('authScreen').style.display = 'none';
   $('mainApp').style.display = 'block';
   $('cloudLoading').classList.add('active');
-  $('cloudLoadingText').textContent = 'Cloud se data load ho raha hai...';
+  $('cloudLoadingText').textContent = 'Syncing Data...';
 
-  const email = currentFirebaseUser.email || 'user';
-  $('userName').textContent = (currentFirebaseUser.displayName || email.split('@')[0]).split(' ')[0];
-  $('userAvatar').textContent = (currentFirebaseUser.displayName || email).charAt(0).toUpperCase();
-  $('userEmail').textContent = email;
-  $('settingsEmail') && ($('settingsEmail').textContent = email);
+  const displayName = currentFirebaseUser.displayName || 'User';
+  $('userName').textContent = displayName.split(' ')[0];
+  $('userAvatar').textContent = displayName.charAt(0).toUpperCase();
 
   await loadAllFromCloud();
   $('cloudLoading').classList.remove('active');
@@ -668,43 +721,39 @@ async function onSignedIn(){
   renderItemsTable();
   renderCart();
   renderHistory();
+  renderSaleDetails();
   updateStats();
   updateCategorySuggestions();
   updateCloudStatus();
   updateSettingsStats();
 
-  toast('Welcome, ' + (currentFirebaseUser.displayName || email));
+  toast('Welcome, ' + displayName.split(' ')[0]);
 }
 
 /* ============================================================
-   CLOUD SAVE/LOAD
+   CLOUD SAVE/LOAD (OPTIMIZED)
    ============================================================ */
 async function loadAllFromCloud(){
   try {
     const uid = currentUserDocId;
+    // Load everything in one single document to make it super fast
+    const mainDoc = await getDoc(doc(db, 'shops', uid, 'data', 'store'));
     
-    // Load products
-    const prodDoc = await getDoc(doc(db, 'shops', uid, 'data', 'products'));
-    if (prodDoc.exists()) {
-      products = prodDoc.data().items || [];
+    if (mainDoc.exists()) {
+      const data = mainDoc.data();
+      products = data.products || [];
+      bills = data.bills || [];
+      settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
     } else {
-      products = [];
-    }
-    
-    // Load bills
-    const billDoc = await getDoc(doc(db, 'shops', uid, 'data', 'bills'));
-    if (billDoc.exists()) {
-      bills = billDoc.data().items || [];
-    } else {
-      bills = [];
-    }
-    
-    // Load settings
-    const setDoc2 = await getDoc(doc(db, 'shops', uid, 'data', 'settings'));
-    if (setDoc2.exists()) {
-      settings = { ...settings, ...setDoc2.data() };
-    } else {
-      settings = {...DEFAULT_SETTINGS};
+      // Migrate old data if exists
+      const prodDoc = await getDoc(doc(db, 'shops', uid, 'data', 'products'));
+      if(prodDoc.exists()) products = prodDoc.data().items || [];
+      
+      const billDoc = await getDoc(doc(db, 'shops', uid, 'data', 'bills'));
+      if(billDoc.exists()) bills = billDoc.data().items || [];
+      
+      const setDoc2 = await getDoc(doc(db, 'shops', uid, 'data', 'settings'));
+      if(setDoc2.exists()) settings = { ...DEFAULT_SETTINGS, ...setDoc2.data() };
     }
     
     // Save to local storage as backup
@@ -717,7 +766,7 @@ async function loadAllFromCloud(){
     products = load(STORE.products, []);
     bills = load(STORE.bills, []);
     settings = load(STORE.settings, {...DEFAULT_SETTINGS});
-    toast('Cloud load failed, local data use ho raha hai','error');
+    toast('Cloud load failed, using local data','error');
   }
 }
 
@@ -727,9 +776,13 @@ async function saveAllToCloud(){
     updateSyncStatus('syncing');
     const uid = currentUserDocId;
     
-    await setDoc(doc(db, 'shops', uid, 'data', 'products'), { items: products, updatedAt: new Date().toISOString() });
-    await setDoc(doc(db, 'shops', uid, 'data', 'bills'), { items: bills, updatedAt: new Date().toISOString() });
-    await setDoc(doc(db, 'shops', uid, 'data', 'settings'), { ...settings, updatedAt: new Date().toISOString() });
+    // Save everything in one single document (Optimized)
+    await setDoc(doc(db, 'shops', uid, 'data', 'store'), { 
+      products: products, 
+      bills: bills, 
+      settings: settings,
+      updatedAt: new Date().toISOString() 
+    });
     
     save(STORE.products, products);
     save(STORE.bills, bills);
@@ -764,8 +817,8 @@ async function uploadImageToCloudinary(base64Data){
     }
   } catch(err){
     console.error('Cloudinary error:', err);
-    toast('Image upload failed, local save ho rhi hai', 'error');
-    return base64Data; // fallback
+    toast('Image upload failed, saving locally', 'error');
+    return base64Data;
   }
 }
 
@@ -778,12 +831,12 @@ function updateSyncStatus(state = 'idle'){
   if (!bar || !txt) return;
   if (!navigator.onLine){
     bar.className = 'sync-bar offline';
-    txt.textContent = 'Offline — data local safe hai';
+    txt.textContent = 'Offline — Data is safe locally';
     return;
   }
   if (!currentFirebaseUser){
     bar.className = 'sync-bar';
-    txt.textContent = 'Sign in karein cloud sync ke liye';
+    txt.textContent = 'Sign in to sync data';
     return;
   }
   if (state === 'synced'){
@@ -793,7 +846,7 @@ function updateSyncStatus(state = 'idle'){
   }
   if (state === 'error'){
     bar.className = 'sync-bar offline';
-    txt.textContent = 'Sync error — local data safe';
+    txt.textContent = 'Sync error — Local data safe';
     return;
   }
   bar.className = 'sync-bar syncing';
@@ -862,11 +915,12 @@ function persist(){
 document.querySelectorAll('.tab').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
-    ['sale','items','history','settings'].forEach(id => {
+    ['sale','items','history','sales-details','settings'].forEach(id => {
       $(id).style.display = id === btn.dataset.tab ? 'block' : 'none';
     });
     if (btn.dataset.tab === 'items') renderItemsTable();
     if (btn.dataset.tab === 'history') renderHistory();
+    if (btn.dataset.tab === 'sales-details') renderSaleDetails();
     if (btn.dataset.tab === 'settings') { updateCloudStatus(); updateSettingsStats(); }
   });
 });
@@ -904,7 +958,7 @@ function renderProducts(){
         </div>
       </div>
     `;
-  }).join('') : `<div class="empty" style="grid-column:1/-1"><div class="empty-icon"><svg class="icon"><use href="#i-box"/></svg></div><h3>No products</h3><p>Add products from Products tab</p></div>`;
+  }).join('') : `<div class="empty" style="grid-column:1/-1"><div class="empty-icon"><svg class="icon"><use href="#i-box"/></svg></div><h3>No products</h3><p>Add products from the Products tab</p></div>`;
 }
 
 function updateProductDiscount(id, val){
@@ -926,7 +980,7 @@ function addToCart(id){
   if (p.stock === 0){ toast('Out of stock','error'); return; }
   const existing = cart.find(x => x.id === id);
   if (existing){
-    if (existing.qty >= p.stock){ toast('Stock limit','error'); return; }
+    if (existing.qty >= p.stock){ toast('Stock limit reached','error'); return; }
     existing.qty++;
   } else {
     const disc = Number(p.discount)||0;
@@ -946,7 +1000,7 @@ function qtyChange(id, delta){
 }
 
 function clearCart(){
-  if (cart.length && !confirm('Clear bill?')) return;
+  if (cart.length && !confirm('Clear current bill?')) return;
   cart = [];
   $('custName').value = ''; $('custPhone').value = '';
   $('amountPaid').value = 0;
@@ -956,7 +1010,7 @@ function clearCart(){
 function renderCart(){
   const el = $('cartItems');
   if (!cart.length){
-    el.innerHTML = `<div class="cart-empty"><svg class="icon"><use href="#i-shopping-cart"/></svg><p><b>Bill khali hai</b></p></div>`;
+    el.innerHTML = `<div class="cart-empty"><svg class="icon"><use href="#i-shopping-cart"/></svg><p><b>Cart is empty</b></p></div>`;
   } else {
     el.innerHTML = cart.map(c => `
       <div class="cart-item">
@@ -995,7 +1049,7 @@ function updateTotals(){
    SAVE BILL
    ============================================================ */
 function buildBill(){
-  if (!cart.length){ toast('Cart khali','error'); return null; }
+  if (!cart.length){ toast('Cart is empty','error'); return null; }
   const subtotalRaw = cart.reduce((s,c) => s + c.rate * c.qty, 0);
   const discountTotal = cart.reduce((s,c) => s + c.discount * c.qty, 0);
   const net = cart.reduce((s,c) => s + c.finalRate * c.qty, 0);
@@ -1028,7 +1082,7 @@ function resetAfterSave(){
   cart = [];
   $('custName').value = ''; $('custPhone').value = '';
   $('amountPaid').value = 0;
-  renderCart(); renderProducts(); renderItemsTable(); renderHistory(); updateStats();
+  renderCart(); renderProducts(); renderItemsTable(); renderHistory(); renderSaleDetails(); updateStats();
   persist();
 }
 
@@ -1039,7 +1093,7 @@ async function saveAndPrint(){
   printReceipt(bill);
   setTimeout(() => window.print(), 100);
   resetAfterSave();
-  toast('Bill saved to cloud');
+  toast('Bill saved successfully');
 
   if (bill.phone){
     setTimeout(() => autoSendWhatsAppImage(bill), 1200);
@@ -1056,7 +1110,7 @@ async function autoSendWhatsAppImage(bill){
 
   pendingWaBill = bill;
   $('waModal').classList.add('active');
-  $('waStatus').textContent = 'Bill image generate ho rahi hai...';
+  $('waStatus').textContent = 'Generating bill image...';
   $('waPreview').innerHTML = '<div style="padding:20px;color:var(--muted);font-size:12px">Generating...</div>';
 
   buildReceiptCaptureHTML(bill);
@@ -1066,15 +1120,15 @@ async function autoSendWhatsAppImage(bill){
     const canvas = await html2canvas(el, { backgroundColor:'#ffffff', scale:2, logging:false, useCORS:true });
     pendingWaImage = canvas.toDataURL('image/jpeg', 0.92);
     $('waPreview').innerHTML = `<img src="${pendingWaImage}" style="width:100%;border-radius:6px">`;
-    $('waStatus').textContent = 'Image ready! Download ho rahi hai...';
+    $('waStatus').textContent = 'Image ready! Downloading...';
     downloadImage(pendingWaImage, `bill-${bill.no}.jpg`);
     setTimeout(() => {
-      $('waStatus').textContent = 'Image downloaded — WhatsApp kholo';
-      const text = `*${settings.shopName}*\nBill: ${bill.no}\nCustomer: ${bill.customer}\nNet Total: ${money(bill.net)}\n\n(Bill image gallery me hai — attach karein)`;
+      $('waStatus').textContent = 'Image downloaded — Open WhatsApp';
+      const text = `*${settings.shopName}*\nBill: ${bill.no}\nCustomer: ${bill.customer}\nNet Total: ${money(bill.net)}\n\n(Bill image is in your gallery — please attach it)`;
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
     }, 800);
   } catch(err){
-    $('waStatus').textContent = 'Image generate nahi ho saki';
+    $('waStatus').textContent = 'Failed to generate image';
   }
 }
 
@@ -1129,7 +1183,7 @@ function openWhatsAppForBill(){
   let phone = (pendingWaBill.phone || '').replace(/[^0-9]/g,'');
   if (phone.startsWith('0')) phone = '92' + phone.slice(1);
   if (!phone) return;
-  const text = `*${settings.shopName}*\nBill: ${pendingWaBill.no}\nCustomer: ${pendingWaBill.customer}\nNet Total: ${money(pendingWaBill.net)}\n\n(Bill image gallery me hai — attach karein)`;
+  const text = `*${settings.shopName}*\nBill: ${pendingWaBill.no}\nCustomer: ${pendingWaBill.customer}\nNet Total: ${money(pendingWaBill.net)}\n\n(Bill image is in your gallery — please attach it)`;
   window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
   closeWaModal();
 }
@@ -1197,7 +1251,7 @@ function renderItemsTable(){
         <td><div style="display:flex;gap:4px"><button class="btn btn-outline btn-sm" onclick="openItemModal('${esc(p.id)}')"><svg class="icon icon-sm"><use href="#i-edit"/></svg></button><button class="btn btn-danger btn-sm" onclick="deleteProduct('${esc(p.id)}')"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button></div></td>
       </tr>
     `;
-  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted)">No products. Click "+ Add Product".</td></tr>`;
+  }).join('') : `<tr><td colspan="6" style="text-align:center;padding:30px;color:var(--muted)">No products found. Click "+ Add Product".</td></tr>`;
 }
 
 /* ============================================================
@@ -1227,7 +1281,20 @@ function openItemModal(id = null){
     $('itemCost').value = 0; $('itemRate').value = 0;
     $('itemDiscount').value = 0; $('itemStock').value = 0;
   }
+  calcModalFields();
   $('itemModal').classList.add('active');
+}
+
+function calcModalFields(){
+  const cost = Number($('itemCost').value) || 0;
+  const rate = Number($('itemRate').value) || 0;
+  const disc = Number($('itemDiscount').value) || 0;
+  
+  const finalRate = Math.max(0, rate - disc);
+  const profit = finalRate - cost;
+  
+  $('itemFinalRate').value = money(finalRate);
+  $('itemProfit').value = money(profit);
 }
 
 function closeItemModal(){ $('itemModal').classList.remove('active'); }
@@ -1235,7 +1302,7 @@ function closeItemModal(){ $('itemModal').classList.remove('active'); }
 async function handleImageUpload(event){
   const file = event.target.files[0];
   if (!file) return;
-  toast('Image processing...');
+  toast('Processing image...');
   const reader = new FileReader();
   reader.onload = e => {
     const img = new Image();
@@ -1273,8 +1340,8 @@ async function saveItem(){
   const discount = Math.max(0, Math.min(rate, Number($('itemDiscount').value)||0));
   const stock = Math.max(0, Number($('itemStock').value)||0);
 
-  if (!name){ toast('Name zaroori','error'); return; }
-  if (rate <= 0){ toast('Rate zaroori','error'); return; }
+  if (!name){ toast('Product name is required','error'); return; }
+  if (rate <= 0){ toast('Selling rate is required','error'); return; }
 
   if (id){
     const p = products.find(x => x.id === id);
@@ -1295,13 +1362,13 @@ async function saveItem(){
 function deleteProduct(id){
   const p = products.find(x => x.id === id);
   if (!p) return;
-  if (!confirm(`"${p.name}" delete karein?`)) return;
+  if (!confirm(`Are you sure you want to delete "${p.name}"?`)) return;
   products = products.filter(x => x.id !== id);
   persist();
   renderProducts();
   renderItemsTable();
   updateStats();
-  toast('Deleted');
+  toast('Product deleted');
 }
 
 function updateCategorySuggestions(){
@@ -1315,7 +1382,7 @@ function updateCategorySuggestions(){
 function renderHistory(){
   const el = $('historyContent');
   if (!bills.length){
-    el.innerHTML = `<div class="empty"><div class="empty-icon"><svg class="icon"><use href="#i-file-text"/></svg></div><h3>No bills yet</h3><p>Saved bills yahan show honge</p></div>`;
+    el.innerHTML = `<div class="empty"><div class="empty-icon"><svg class="icon"><use href="#i-file-text"/></svg></div><h3>No bills yet</h3><p>Saved bills will appear here.</p></div>`;
     return;
   }
   el.innerHTML = `<div class="table-wrap"><table>
@@ -1332,11 +1399,11 @@ function renderHistory(){
 }
 
 function deleteBill(no){
-  if (!confirm('Bill delete karein?')) return;
+  if (!confirm('Delete this bill? Note: Stock will not be restored.')) return;
   bills = bills.filter(b => b.no !== no);
   persist();
-  renderHistory(); updateStats();
-  toast('Deleted');
+  renderHistory(); renderSaleDetails(); updateStats();
+  toast('Bill deleted');
 }
 
 function printBillOnly(no){
@@ -1345,7 +1412,7 @@ function printBillOnly(no){
 }
 
 function exportBillsCSV(){
-  if (!bills.length){ toast('No bills','error'); return; }
+  if (!bills.length){ toast('No bills to export','error'); return; }
   const rows = [
     ['Bill No','Date','Customer','Phone','Cashier','Subtotal','Discount','Net','Paid','Return','Remaining','Items'],
     ...bills.map(b => [b.no, b.date, b.customer, b.phone, b.cashier, b.subtotalRaw, b.discountTotal, b.net, b.paid, b.returnAmt, b.remaining, b.items.map(i => `${i.name} x${i.qty} @${i.finalRate}`).join('; ')])
@@ -1357,6 +1424,55 @@ function exportBillsCSV(){
   a.click();
   URL.revokeObjectURL(a.href);
   toast('CSV exported');
+}
+
+/* ============================================================
+   SALE DETAILS (PROFIT TRACKER)
+   ============================================================ */
+function renderSaleDetails(){
+  const tbody = $('salesDetailsBody');
+  let totalProfit = 0;
+  let totalPurchase = 0;
+  
+  if (!bills.length){
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--muted)">No sale details found.</td></tr>`;
+    $('totalProfitDisplay').textContent = money(0);
+    $('totalPurchaseDisplay').textContent = money(0);
+    return;
+  }
+
+  let html = '';
+  bills.forEach(b => {
+    b.items.forEach(i => {
+      const cost = (i.cost || 0) * i.qty;
+      const sale = (i.finalRate || 0) * i.qty;
+      const profit = sale - cost;
+      
+      totalProfit += profit;
+      totalPurchase += cost;
+
+      html += `
+        <tr>
+          <td><b>${esc(b.no)}</b><br><small style="color:var(--muted);font-size:10px">${esc(b.date)}</small></td>
+          <td><div class="item-cell-name">${esc(i.name)}</div></td>
+          <td><b>${i.qty}</b></td>
+          <td><b style="color:var(--red)">${money(cost)}</b></td>
+          <td><b style="color:var(--navy)">${money(sale)}</b></td>
+          <td><b style="color:var(--green)">${money(profit)}</b></td>
+          <td>
+            <div style="display:flex;gap:4px">
+              <button class="btn btn-outline btn-sm" onclick="printBillOnly('${esc(b.no)}')"><svg class="icon icon-sm"><use href="#i-edit"/></svg></button>
+              <button class="btn btn-danger btn-sm" onclick="deleteBill('${esc(b.no)}')"><svg class="icon icon-sm"><use href="#i-trash"/></svg></button>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+  });
+
+  tbody.innerHTML = html;
+  $('totalProfitDisplay').textContent = money(totalProfit);
+  $('totalPurchaseDisplay').textContent = money(totalPurchase);
 }
 
 /* ============================================================
@@ -1375,8 +1491,8 @@ function saveSettings(){
 }
 
 async function manualSync(){
-  if (!currentFirebaseUser){ toast('Sign in karein','error'); return; }
-  toast('Syncing...');
+  if (!currentFirebaseUser){ toast('Please sign in first','error'); return; }
+  toast('Syncing data...');
   await saveAllToCloud();
   toast('Synced successfully!');
 }
@@ -1400,14 +1516,15 @@ Object.assign(window, {
   updateTotals, saveAndPrint, shareBillWhatsApp, renderItemsTable,
   openItemModal, closeItemModal, handleImageUpload, saveItem, deleteProduct,
   renderHistory, deleteBill, printBillOnly, exportBillsCSV,
-  saveSettings, manualSync, openWhatsAppForBill, closeWaModal
+  saveSettings, manualSync, openWhatsAppForBill, closeWaModal,
+  calcModalFields, renderSaleDetails
 });
 
 /* ============================================================
    BOOT
    ============================================================ */
 if (!initFirebase()){
-  $('authError').textContent = 'Firebase config galat hai — code check karein';
+  $('authError').textContent = 'Firebase configuration error — please check the code.';
   $('authError').classList.add('show');
 } else {
   onAuthStateChanged(auth, (user) => {
