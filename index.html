@@ -357,7 +357,7 @@ tr:last-child td{border-bottom:0}
 </svg>
 
 <!-- LOGIN -->
-<div class="auth-wrap" id="authScreen">
+<div class="auth-wrap" id="authScreen" style="display:none">
   <div class="auth-card">
     <div class="auth-logo"><img src="https://i.postimg.cc/wvrrdDFz/1796745172730.png" alt="Doctor Mobile Logo"></div>
     <h2>DOCTOR MOBILE</h2>
@@ -660,17 +660,19 @@ const CLOUDINARY_UPLOAD_PRESET = "doctor_mobile_images";
    FIREBASE SDK IMPORTS
    ============================================================ */
 const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
-const { getAuth, GoogleAuthProvider, signInWithPopup, signOut: fbSignOut, onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+const { getAuth, GoogleAuthProvider, signInWithPopup, signOut: fbSignOut, onAuthStateChanged, setPersistence, browserLocalPersistence } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
 const { getFirestore, doc, setDoc, getDoc } = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
 
 let firebaseApp, auth, db;
 let currentFirebaseUser = null;
 let currentUserDocId = null;
 
-function initFirebase(){
+async function initFirebase(){
   try {
     firebaseApp = initializeApp(firebaseConfig);
     auth = getAuth(firebaseApp);
+    // Ensure session persists across browser restarts
+    await setPersistence(auth, browserLocalPersistence);
     db = getFirestore(firebaseApp);
     return true;
   } catch(err){
@@ -736,7 +738,6 @@ async function onSignedIn(){
 async function loadAllFromCloud(){
   try {
     const uid = currentUserDocId;
-    // Load everything in one single document to make it super fast
     const mainDoc = await getDoc(doc(db, 'shops', uid, 'data', 'store'));
     
     if (mainDoc.exists()) {
@@ -745,7 +746,6 @@ async function loadAllFromCloud(){
       bills = data.bills || [];
       settings = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
     } else {
-      // Migrate old data if exists
       const prodDoc = await getDoc(doc(db, 'shops', uid, 'data', 'products'));
       if(prodDoc.exists()) products = prodDoc.data().items || [];
       
@@ -756,13 +756,11 @@ async function loadAllFromCloud(){
       if(setDoc2.exists()) settings = { ...DEFAULT_SETTINGS, ...setDoc2.data() };
     }
     
-    // Save to local storage as backup
     save(STORE.products, products);
     save(STORE.bills, bills);
     save(STORE.settings, settings);
   } catch(err){
     console.error('Load error:', err);
-    // Fallback to local
     products = load(STORE.products, []);
     bills = load(STORE.bills, []);
     settings = load(STORE.settings, {...DEFAULT_SETTINGS});
@@ -776,7 +774,6 @@ async function saveAllToCloud(){
     updateSyncStatus('syncing');
     const uid = currentUserDocId;
     
-    // Save everything in one single document (Optimized)
     await setDoc(doc(db, 'shops', uid, 'data', 'store'), { 
       products: products, 
       bills: bills, 
@@ -1521,23 +1518,36 @@ Object.assign(window, {
 });
 
 /* ============================================================
-   BOOT
+   BOOT (ENSURE DIRECT PORTAL ACCESS)
    ============================================================ */
-if (!initFirebase()){
-  $('authError').textContent = 'Firebase configuration error — please check the code.';
-  $('authError').classList.add('show');
-} else {
-  onAuthStateChanged(auth, (user) => {
-    if (user){
+async function bootApp() {
+  const initialized = await initFirebase();
+  if (!initialized) {
+    $('authError').textContent = 'Firebase configuration error — please check the code.';
+    $('authError').classList.add('show');
+    $('authScreen').style.display = 'grid';
+    return;
+  }
+
+  // Listen to auth state changes
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      // User is logged in (or session was restored)
       currentFirebaseUser = user;
       currentUserDocId = user.uid;
-      onSignedIn();
+      // Directly open portal
+      await onSignedIn();
     } else {
+      // No user logged in, show login screen
       $('authScreen').style.display = 'grid';
       $('mainApp').style.display = 'none';
+      $('cloudLoading').classList.remove('active');
     }
   });
 }
+
+// Start the application
+bootApp();
 </script>
 </body>
 </html>
