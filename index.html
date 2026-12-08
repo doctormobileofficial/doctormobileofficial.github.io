@@ -220,7 +220,7 @@ tr:last-child td{border-bottom:0}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 
 /* CLOUD LOADING OVERLAY */
-.cloud-loading{position:fixed;inset:0;background:rgba(10,22,40,.85);backdrop-filter:blur(6px);display:none;place-items:center;z-index:300;color:#fff;text-align:center;padding:20px}
+.cloud-loading{position:fixed;inset:0;background:rgba(10,22,40,.85);backdrop-filter:blur(6px);display:none;place-items:center;z-index:300;color:#fff;text-align:center;padding:20px;transition:opacity .3s}
 .cloud-loading.active{display:grid}
 .cloud-loading .spinner{width:50px;height:50px;border:4px solid rgba(255,255,255,.2);border-top-color:#fbbf24;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 16px}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -671,7 +671,7 @@ async function initFirebase(){
   try {
     firebaseApp = initializeApp(firebaseConfig);
     auth = getAuth(firebaseApp);
-    // Ensure session persists across browser restarts
+    // Force local persistence (Stay logged in)
     await setPersistence(auth, browserLocalPersistence);
     db = getFirestore(firebaseApp);
     return true;
@@ -709,14 +709,21 @@ window.signOut = async function(){
 async function onSignedIn(){
   $('authScreen').style.display = 'none';
   $('mainApp').style.display = 'block';
+  
+  // Show loading spinner with a max timeout of 1.5s
   $('cloudLoading').classList.add('active');
   $('cloudLoadingText').textContent = 'Syncing Data...';
-
+  
   const displayName = currentFirebaseUser.displayName || 'User';
   $('userName').textContent = displayName.split(' ')[0];
   $('userAvatar').textContent = displayName.charAt(0).toUpperCase();
 
-  await loadAllFromCloud();
+  // Load cloud data (Race with timeout)
+  await Promise.race([
+    loadAllFromCloud(),
+    new Promise(resolve => setTimeout(resolve, 1500))
+  ]);
+
   $('cloudLoading').classList.remove('active');
 
   renderProducts();
@@ -1521,6 +1528,7 @@ Object.assign(window, {
    BOOT (ENSURE DIRECT PORTAL ACCESS)
    ============================================================ */
 async function bootApp() {
+  // 1. Check if Firebase initializes properly
   const initialized = await initFirebase();
   if (!initialized) {
     $('authError').textContent = 'Firebase configuration error — please check the code.';
@@ -1529,13 +1537,19 @@ async function bootApp() {
     return;
   }
 
-  // Listen to auth state changes
+  // 2. Force Local Persistence (Stays logged in)
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+  } catch (e) {
+    console.warn('Persistence error:', e);
+  }
+
+  // 3. Listen to auth state changes
   onAuthStateChanged(auth, async (user) => {
     if (user) {
-      // User is logged in (or session was restored)
+      // User is logged in (or session was restored from browser cache)
       currentFirebaseUser = user;
       currentUserDocId = user.uid;
-      // Directly open portal
       await onSignedIn();
     } else {
       // No user logged in, show login screen
