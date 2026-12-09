@@ -66,6 +66,33 @@ body{margin:0;background:#f4f6f7;color:var(--ink);font-family:Inter,Arial,sans-s
 .delete-confirm .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px} 
 .btn.danger{background:#c83d32} 
 .addrow{display:flex;justify-content:flex-end;margin-top:10px} 
+
+/* NEW TOAST CSS */
+#toast {
+  visibility: hidden;
+  min-width: 250px;
+  background-color: #34454b;
+  color: #fff;
+  text-align: center;
+  border-radius: 12px;
+  padding: 16px;
+  position: fixed;
+  z-index: 100;
+  left: 50%;
+  bottom: 30px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: opacity 0.3s, bottom 0.3s;
+}
+#toast.show {
+  visibility: visible;
+  opacity: 1;
+  bottom: 50px;
+}
+
 @media(max-width:680px){ 
  .shell{padding:11px} 
  .brand{padding:18px;justify-content:flex-start} 
@@ -124,6 +151,9 @@ body{margin:0;background:#f4f6f7;color:var(--ink);font-family:Inter,Arial,sans-s
   </div>
   <div class="footer">Doctor Mobile · Ufone Retailer Assistant</div>
 </div>
+
+<!-- Toast Container -->
+<div id="toast">Customer number saved successfully.</div>
 
 <div class="modalback" id="modalback">
   <div class="modal">
@@ -278,10 +308,15 @@ let packages = [
 let active='All Packages', period='All', editing=null; 
 const $=id=>document.getElementById(id); 
 
-function persist(){ 
-  // We don't auto-save the default loaded packages to local storage unless they edit/add, 
-  // to ensure the defaults load properly on first run.
-} 
+function persist(){ } 
+
+// Toast Function
+function showToast(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.className = "show";
+  setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2500);
+}
 
 const savedCustomer=LS('doctorMobileCustomerNumber'); 
 if(savedCustomer) $('mobile').value=savedCustomer; 
@@ -364,11 +399,11 @@ function render(){
 function activate(p){ 
   if(!validPhone()){ 
     $('mobile').focus(); 
-    alert('Please enter a valid 11 digit mobile number.'); 
+    showToast('Please enter a valid 11 digit mobile number.');
     return; 
   } 
   if(!p.suffix){ 
-    alert('Retailer code set nahi hai. Package edit karke code add karein.'); 
+    showToast('Retailer code set nahi hai. Package edit karein.');
     return; 
   } 
   const code=codeFor(p); 
@@ -425,11 +460,11 @@ $('fCategory').onchange=()=>{$('areaField').style.display='block';};
 $('saveNumber').onclick=()=>{ 
   if(!validPhone()){ 
     $('mobile').focus(); 
-    alert('Please enter a valid 11 digit mobile number.'); 
+    showToast('Please enter a valid 11 digit mobile number.');
     return; 
   } 
   LS('doctorMobileCustomerNumber',phone()); 
-  alert('Customer number saved successfully.'); 
+  showToast('Customer number saved successfully.');
 }; 
 
 $('mobile').addEventListener('input',()=>{ 
@@ -447,7 +482,7 @@ $('saveEdit').onclick=()=>{
   const name=$('fName').value.trim(); 
   if(!name){ 
     $('fName').focus(); 
-    alert('Please enter package name.'); 
+    showToast('Please enter package name.');
     return; 
   } 
   const obj={ 
